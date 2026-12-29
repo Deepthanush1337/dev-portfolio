@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Roadmap progress transfer</title>
+<script>
+if (location.origin === 'https://dsa.deepthanush.io' && parent !== window) {
+  let state = null;
+  try { state = JSON.parse(localStorage.getItem('algo-atlas-roadmap-v1')); } catch {}
+  parent.postMessage({type: 'atlas-progress', state}, 'https://study.deepthanush.io');
+}
+</script>

@@ -1,0 +1,10 @@
+study-account{display:inline-flex;flex:none}
+study-account button,.mast-tools study-account button,.owner-dialog button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:33px;padding:6px 11px;border-radius:6px;border:1px solid #534839;color:#ffd0ad;background:#29241e;font:550 13px DM,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+study-account button[data-state=owner]:before{content:"";width:6px;height:6px;background:#9bd5aa;border-radius:50%}
+study-account button[data-state=error]{color:#ffad98}
+.owner-dialog{margin:auto;max-width:min(420px,92vw);padding:26px;background:#191a17;border:1px solid #575447;border-radius:12px;color:#f2efe6;font:15px/1.5 DM,Arial,sans-serif}
+.owner-dialog::backdrop{background:#050604bc;backdrop-filter:blur(4px)}
+.owner-dialog [hidden]{display:none}.owner-dialog h2{font-size:25px;letter-spacing:-.04em}.owner-dialog p{color:#bebdb2;margin:9px 0 18px}.owner-dialog input{display:block;width:100%;margin:6px 0 12px;padding:10px;border-radius:5px;background:#11120f;border:1px solid #555649;color:#fff;font-size:16px}.owner-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.owner-dialog button:last-child{background:#ff925e;color:#24160e}.owner-dialog [role=alert]{color:#ffad98}
+.top study-account{margin-left:auto}
+@media(max-width:900px){.mast-tools>a span,.mast-tools>a svg:last-child,.mast-tools>button{display:none}.mast-tools a{padding:6px}}
+@media(max-width:550px){.top nav{gap:8px}.top #roadnav{display:none}.top{gap:8px!important}.top study-account button{font-size:12px;padding:6px 7px}}

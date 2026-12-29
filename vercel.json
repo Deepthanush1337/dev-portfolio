@@ -1,11 +1,98 @@
 {
+  "crons": [{"path":"/api/study-records","schedule":"0 19 * * *"}],
+  "functions": {"api/study-records.js":{"maxDuration":180}},
   "redirects": [
-    { "source": "/klu", "destination": "/klu/", "statusCode": 308 },
-    { "source": "/timetable", "destination": "/timetable/", "statusCode": 308 }
+    {
+      "source": "/leetcode",
+      "has": [
+        {
+          "type": "host",
+          "value": "dsa.deepthanush.io"
+        }
+      ],
+      "destination": "https://study.deepthanush.io/leetcode",
+      "permanent": true
+    },
+    {
+      "source": "/leetcode/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "dsa.deepthanush.io"
+        }
+      ],
+      "destination": "https://study.deepthanush.io/leetcode/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/klu",
+      "destination": "/klu/",
+      "statusCode": 308
+    },
+    {
+      "source": "/timetable",
+      "destination": "/timetable/",
+      "statusCode": 308
+    }
   ],
   "rewrites": [
-    { "source": "/klu/(.*)", "destination": "/klu/$1" },
-    { "source": "/timetable/(.*)", "destination": "/timetable/$1" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/api/study-records", "destination": "/api/study-records" },
+    {
+      "source": "/api/daily-tech",
+      "destination": "/api/daily-tech"
+    },
+    {
+      "source": "/api/daily-resource",
+      "destination": "/api/daily-resource"
+    },
+    {
+      "source": "/daily-1{/}?",
+      "destination": "/daily-1/index.html"
+    },
+    {
+      "source": "/daily-1/assets/(.*)",
+      "destination": "/daily-1/assets/$1"
+    },
+    {
+      "source": "/_roadmap-progress",
+      "has": [
+        {
+          "type": "host",
+          "value": "dsa.deepthanush.io"
+        }
+      ],
+      "destination": "/study/progress.html"
+    },
+    {
+      "source": "/leetcode{/}?",
+      "destination": "/study/index.html"
+    },
+    {
+      "source": "/leetcode/(.*)",
+      "destination": "/study/$1"
+    },
+    {
+      "source": "/klu/(.*)",
+      "destination": "/klu/$1"
+    },
+    {
+      "source": "/timetable/(.*)",
+      "destination": "/timetable/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/_roadmap-progress",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors https://study.deepthanush.io"
+        }
+      ]
+    }
   ]
 }
